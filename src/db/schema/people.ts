@@ -28,11 +28,19 @@ export const users = pgTable(
     /** Free text: what this person offers to contribute (time, expertise, network, money, space…). */
     offer: text("offer"),
     motivation: text("motivation"),
+    /** Answer to "Are you taking part in the hackathon on 22 January?": 'yes' | 'no' | 'maybe' | null (not asked). */
+    attendingHackathon: text("attending_hackathon"),
     availability: text("availability"),
     links: jsonb("links").$type<{ label: string; url: string }[]>().notNull().default([]),
     /** Seed used for the generative avatar. */
     avatarSeed: text("avatar_seed").notNull(),
     isPublic: boolean("is_public").notNull().default(true),
+    /** false: appear with expertise only, the name is replaced by "Anonymous" everywhere it would be public. */
+    showName: boolean("show_name").notNull().default(true),
+    /** true: ideas and proposals may be shown with this person's name. Otherwise they are shown unattributed. */
+    creditIdeas: boolean("credit_ideas").notNull().default(false),
+    /** When the person accepted how their information is used (the privacy page). */
+    consentAt: timestamp("consent_at", { withTimezone: true }),
     lookingForTeam: boolean("looking_for_team").notNull().default(false),
     emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
     /** Who invited this person (the platform is invitation-based). Plain uuids to keep the table self-contained. */
@@ -67,6 +75,32 @@ export const invitations = pgTable(
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("invitations_token_idx").on(t.tokenHash)],
+);
+
+/**
+ * Requests to join. A steward reads the request, and approving it creates an invitation for the
+ * given email and sends it. What the person chose here (fields, display, credit, consent) is
+ * used to prefill the account form once they accept the invitation.
+ */
+export const joinRequests = pgTable(
+  "join_requests",
+  {
+    id: id(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    about: text("about"),
+    disciplines: jsonb("disciplines").$type<string[]>().notNull().default([]),
+    extra: text("extra"),
+    showName: boolean("show_name").notNull().default(true),
+    creditIdeas: boolean("credit_ideas").notNull().default(false),
+    consentAt: timestamp("consent_at", { withTimezone: true }).notNull(),
+    status: text("status").$type<"pending" | "approved" | "declined">().notNull().default("pending"),
+    decidedById: uuid("decided_by_id").references(() => users.id, { onDelete: "set null" }),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    invitationId: uuid("invitation_id"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("join_requests_status_idx").on(t.status, t.createdAt)],
 );
 
 /**

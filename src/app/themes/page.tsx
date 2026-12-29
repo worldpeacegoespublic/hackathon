@@ -48,7 +48,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
     { href: "/themes?view=cloud", label: "Cloud", on: cloud },
   ];
 
-  const card = (r: (typeof rows)[number]) => (
+  const card = (r: (typeof rows)[number], showVote = true) => (
     <ThemeCard
       key={r.theme.id}
       theme={r.theme}
@@ -59,12 +59,13 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
       parentTitle={r.theme.parentId ? byId.get(r.theme.parentId)?.title : null}
       subCount={subCount(r.theme.id)}
       experts={(experts.get(r.theme.id) ?? []).map((e) => e.name)}
+      showVote={showVote}
     />
   );
 
   return (
     <>
-      <PageHeader
+      <PageHeader sketch="globe" sketchWidth={320} sketchClassName="sk-fly right-[14%]! top-[47%]!"
         eyebrow="Themes & challenges"
         title="What should we work on?"
         lede="Real problems and promising directions, shared by the community. You don't have to join the hackathon to contribute: one or two sentences is enough. The organisers review, group and select themes for the day."
@@ -80,7 +81,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
           ))}
         </div>
         {cloud ? null : (
-          <nav aria-label="Filter by field" className="flex flex-1 flex-wrap gap-1.5">
+          <nav aria-label="Filter by field" className="flex w-full flex-wrap gap-1.5 sm:w-auto sm:flex-1">
             <Link href="/themes" className={cn("rounded-full px-3 py-1 text-sm ring-1 ring-inset", !field ? "bg-ivory text-ink ring-ivory" : "ring-line hover:ring-line-strong")}>
               All fields
             </Link>
@@ -111,15 +112,15 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
         <>
           <Section eyebrow={`${selected.length} selected`} title="Selected for the hackathon">
             {selected.length ? (
-              <div className="grid gap-3 md:grid-cols-2">{selected.map(card)}</div>
+              <div className="grid gap-3 md:grid-cols-2">{selected.map((r) => card(r, false))}</div>
             ) : (
               <EmptyState title="No themes selected yet" body="The organisers select themes from what the community shares below. Support the ones you care about." />
             )}
           </Section>
 
-          <Section eyebrow={`${review.length} under review`} title="Shared by the community">
+          <Section title="Shared by the community">
             {review.length ? (
-              <div className="grid gap-3 md:grid-cols-2">{review.map(card)}</div>
+              <div className="grid gap-3 md:grid-cols-2">{review.map((r) => card(r))}</div>
             ) : (
               <EmptyState title={field ? "Nothing in this field yet" : "Nothing shared yet"} body="Be the first: what problem should people with your background work on?" action={<LinkButton href="#suggest">Share a theme</LinkButton>} />
             )}
@@ -131,7 +132,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <Card>
             {user ? (
-              <SuggestThemeForm parents={mainThemes} defaultParent={parent} />
+              <SuggestThemeForm parents={mainThemes} defaultParent={parent} canShowName={user.showName} defaultCredit={user.creditIdeas} />
             ) : (
               <EmptyState
                 title="For invited members"
@@ -143,7 +144,6 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
           <div className="grid content-start gap-3 text-sm text-ivory-dim">
             <p className="font-medium text-ivory">What makes a good contribution?</p>
             <p>A real problem you run into, an opportunity nobody is using, or a question you can&apos;t answer alone. It doesn&apos;t need to be finished.</p>
-            <p>Experts can add subthemes to an existing theme, and mention the expertise they bring.</p>
             {isSteward(user) ? <p className="text-signal">As a steward you review each one on its page.</p> : null}
           </div>
         </div>
@@ -153,7 +153,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
         <Section>
           <details>
             <summary className="cursor-pointer text-sm text-ivory-dim hover:text-ivory">{parked.length} parked for now</summary>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">{parked.map(card)}</div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">{parked.map((r) => card(r))}</div>
           </details>
         </Section>
       ) : null}

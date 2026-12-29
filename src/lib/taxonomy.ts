@@ -49,14 +49,14 @@ export type Discipline = (typeof DISCIPLINES)[number];
 
 /** Validated categorical slots: light page surface / dark constellation sky. Same order as DISCIPLINES. */
 const SLOTS = [
-  { light: "#2a78d6", dark: "#3987e5" }, // blue
-  { light: "#eb6834", dark: "#d95926" }, // orange
-  { light: "#1baf7a", dark: "#199e70" }, // aqua
-  { light: "#eda100", dark: "#c98500" }, // yellow
-  { light: "#e87ba4", dark: "#d55181" }, // magenta
-  { light: "#008300", dark: "#008300" }, // green
-  { light: "#6250d6", dark: "#9085e9" }, // violet
-  { light: "#e34948", dark: "#e66767" }, // red
+  { light: "#2563eb", dark: "#5b8dff" }, // Technology & AI: blue
+  { light: "#f07d1a", dark: "#f59a4a" }, // Finance & economics: orange
+  { light: "#10a8a0", dark: "#2cc9c0" }, // Peacebuilding & mediation: turquoise
+  { light: "#8a5a2e", dark: "#c08a58" }, // Research & education: brown
+  { light: "#e0449e", dark: "#f06cb8" }, // Art & design: pink
+  { light: "#5ea526", dark: "#86cf4a" }, // Policy & law: green
+  { light: "#a23fe0", dark: "#c27af0" }, // Community & facilitation: purple
+  { light: "#e0483f", dark: "#f27068" }, // Media & storytelling: red
 ] as const;
 
 export const DISCIPLINE_COLOR: Record<Discipline, { light: string; dark: string }> = Object.fromEntries(
@@ -64,7 +64,7 @@ export const DISCIPLINE_COLOR: Record<Discipline, { light: string; dark: string 
 ) as Record<Discipline, { light: string; dark: string }>;
 
 /** Neutral for people who did not pick a discipline yet. */
-export const UNSPECIFIED = { light: "#8a8f8c", dark: "#a7b0ac" };
+export const UNSPECIFIED = { light: "#8d8a82", dark: "#a9a59b" };
 
 /**
  * The first registration form had 16 fine-grained disciplines. They are kept in the
@@ -114,20 +114,20 @@ export const STAGE_INFO: Record<MethodStage, { n: string; label: string; verb: s
     label: "Collect",
     verb: "Go broad",
     shape: "Gather knowledge and perspectives",
-    body: "Experts open with three-minute introductions and real problems. The group makes visible who is in the room, what they know and where they want to contribute.",
+    body: "Experts open with short introductions and real problems. The group makes visible who is in the room, what they know and where they want to contribute.",
   },
   experiment: {
     n: "02",
     label: "Experiment",
     verb: "Go broad and deep",
     shape: "Explore possibilities",
-    body: "Multidisciplinary groups talk, record the conversation and let AI surface insights and several possible directions. The group chooses what to explore further.",
+    body: "Small groups talk and brainstorm together about one problem. Take the conversation into AI to experiment with possibilities and uncover new directions.",
   },
   realize: {
     n: "03",
-    label: "Realize",
-    verb: "Go narrow",
+    label: "Realise",
+    verb: "Develop and specify",
     shape: "Make something tangible",
-    body: "Each group picks a direction and works towards a concrete result: a prototype, an instrument, an initiative, a proposal or a new way of organising.",
+    body: "Develop one idea further, using AI to build something tangible, such as a prototype, an instrument, an initiative or a proposal.",
   },
 };

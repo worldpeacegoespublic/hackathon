@@ -63,11 +63,15 @@ function place(p: StarPerson) {
   return { x: x + Math.cos(angle) * r, y: y + Math.sin(angle) * r * 0.8 };
 }
 
+
 /** Faint background stars: decoration only, deterministic so server and client agree. */
 const SKY = Array.from({ length: 140 }, (_, i) => {
   const h = hash(`sky-${i}`);
-  return { x: h % W, y: (h >> 10) % H, r: 0.4 + ((h >> 20) % 10) / 10, o: 0.15 + ((h >> 5) % 40) / 100 };
+  return { x: (h >>> 0) % W, y: (h >>> 10) % H, r: 0.4 + ((h >>> 20) % 10) / 10, o: 0.15 + ((h >>> 5) % 40) / 100 };
 });
+
+/** One dot per person, whatever number of fields: the lines carry the fields, the dot is the person. */
+const PERSON_GOLD = "#d49a00";
 
 export function Constellation({ people, meId }: { people: StarPerson[]; meId?: string | null }) {
   const [colorBy, setColorBy] = useState<ColorBy>("discipline");
@@ -77,7 +81,7 @@ export function Constellation({ people, meId }: { people: StarPerson[]; meId?: s
   const stars = useMemo(() => people.map((p) => ({ p, ...place(p) })), [people]);
   const color = (p: StarPerson) =>
     colorBy === "discipline"
-      ? p.disciplines[0] ? DISCIPLINE_COLOR[p.disciplines[0]].dark : UNSPECIFIED.dark
+      ? p.disciplines.length ? PERSON_GOLD : UNSPECIFIED.dark
       : p.roles[0] ? ROLE_COLOR[p.roles[0]] : UNSPECIFIED.dark;
   const matches = (p: StarPerson) =>
     !focus || (colorBy === "discipline" ? p.disciplines.includes(focus as Discipline) : p.roles.includes(focus as ParticipationRole));
@@ -90,10 +94,7 @@ export function Constellation({ people, meId }: { people: StarPerson[]; meId?: s
 
   return (
     <figure className="sky overflow-hidden rounded-[var(--radius)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
-        <figcaption className="text-sm text-sky-fg-dim">
-          {people.length} {people.length === 1 ? "person" : "people"} · each star is someone in the community, placed near their field
-        </figcaption>
+      <div className="flex flex-wrap items-center justify-end gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
         <div role="group" aria-label="Colour stars by" className="inline-flex rounded-full p-0.5 ring-1 ring-inset ring-sky-line">
           {(["discipline", "role"] as const).map((c) => (
             <button
@@ -141,19 +142,13 @@ export function Constellation({ people, meId }: { people: StarPerson[]; meId?: s
 
           {/* Threads from each person to every field they belong to: bridges become visible. */}
           {stars.map(({ p, x, y }) =>
-            p.disciplines.map((d) => (
-              <line
-                key={`${p.id}-${d}`}
-                x1={x}
-                y1={y}
-                x2={CENTERS[d].x}
-                y2={CENTERS[d].y}
-                stroke={DISCIPLINE_COLOR[d].dark}
-                strokeWidth={hover === p.id ? 1.6 : 0.8}
-                opacity={matches(p) ? (hover === p.id ? 0.9 : 0.35) : 0.06}
-                aria-hidden
-              />
-            )),
+            p.disciplines.map((d) => {
+              const o = matches(p) ? (hover === p.id ? 0.95 : 0.4) : 0.06;
+              const w = hover === p.id ? 1.8 : 1;
+              return (
+                <line key={`${p.id}-${d}`} x1={x} y1={y} x2={CENTERS[d].x} y2={CENTERS[d].y} stroke={DISCIPLINE_COLOR[d].dark} strokeWidth={w} strokeLinecap="round" opacity={o} aria-hidden />
+              );
+            }),
           )}
 
           {stars.map(({ p, x, y }) => {

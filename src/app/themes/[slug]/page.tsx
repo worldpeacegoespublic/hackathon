@@ -64,9 +64,9 @@ export default async function ThemePage({ params }: Props) {
               {field}
             </Link>
           ) : null}
-          {submitter ? (
+          {submitter && submitter.showName && theme.creditName ? (
             <span className="text-ivory-mute">
-              shared by <Link href={`/people/${submitter.handle}`} className="underline hover:text-ivory">{submitter.name}</Link>
+              shared by {submitter.handle ? <Link href={`/people/${submitter.handle}`} className="underline hover:text-ivory">{submitter.name}</Link> : submitter.name}
             </span>
           ) : null}
           {parent ? <Link href={`/themes/${parent.slug}`} className="text-signal underline">← {parent.title}</Link> : null}
@@ -198,7 +198,7 @@ export default async function ThemePage({ params }: Props) {
               <details className="rounded-[var(--radius)] bg-ink-1 p-5 ring-1 ring-inset ring-line">
                 <summary className="cursor-pointer text-sm font-medium">Add a subtheme here</summary>
                 <div className="mt-4">
-                  <SuggestThemeForm parents={mainThemes} defaultParent={theme.id} />
+                  <SuggestThemeForm parents={mainThemes} defaultParent={theme.id} canShowName={user.showName} defaultCredit={user.creditIdeas} />
                 </div>
               </details>
             ) : null}

@@ -48,34 +48,32 @@ export default async function ExpertsPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader sketch="t_dove" sketchWidth={300} sketchClassName="sk-fly right-[3%]! top-[56%]!"
         eyebrow="Experts & speakers"
         title="People who know the problem"
-        lede="The hackathon opens with short introductions by people who work on these problems every day. Experts propose subthemes, bring concrete challenges and context, and can join a group."
+        lede="The hackathon opens with short introductions by people who work on these problems every day. Experts share their experience, bring concrete challenges and context, and can be consulted during the hackathon."
         actions={
-          mine ? <LinkButton href={`/experts/${mine.id}`}>My expert page</LinkButton> : user ? <LinkButton href="#offer">Add yourself as an expert</LinkButton> : null
+          mine ? <LinkButton href={`/experts/${mine.id}`}>My expert page</LinkButton> : user ? <LinkButton href="#offer">Become a contributor</LinkButton> : null
         }
       />
-      <Section eyebrow={`${confirmed.length} confirmed`} title="Opening the hackathon">
+      <Section title="Opening the hackathon">
         {confirmed.length ? (
           <ul className="grid gap-3 md:grid-cols-2">{confirmed.map(item)}</ul>
         ) : (
-          <EmptyState title="No confirmed experts yet" body="The organisers confirm experts once they said yes. Suggested experts are below." />
+          <EmptyState title="More to come" body="The organisers confirm experts once they said yes." />
         )}
       </Section>
-      <Section eyebrow={`${others.length} suggested or contacted`} title="Suggested experts">
-        {others.length ? (
+      {others.length ? (
+        <Section eyebrow={`${others.length} suggested or contacted`} title="Suggested experts">
           <ul className="grid gap-3 md:grid-cols-2">{others.map(item)}</ul>
-        ) : (
-          <EmptyState title="No suggestions yet" body="Know someone who should open the day or advise a group? Suggest them below." />
-        )}
-      </Section>
+        </Section>
+      ) : null}
       <Section id="offer" eyebrow="Contribute" title={user ? "Bring expertise" : "Sign in to contribute"}>
         {user ? (
           <div className="grid gap-6 lg:grid-cols-2">
             {!mine ? (
               <Card>
-                <h3 className="display mb-1 text-2xl">Add yourself</h3>
+                <h3 className="display mb-1 text-2xl">Introduce yourself</h3>
                 <p className="mb-4 text-sm text-ivory-dim">You get your own expert page, where you can link the themes you know about.</p>
                 <OfferExpertiseForm affiliation={user.organisation} />
               </Card>

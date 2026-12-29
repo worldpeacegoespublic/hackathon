@@ -1,4 +1,5 @@
 import "server-only";
+import { publicName } from "@/lib/privacy";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { siteContent, users } from "@/db/schema";
@@ -23,7 +24,7 @@ Block 1 · Collect. Each group talks without screens, with a recorder in the mid
 
 Break, about twenty minutes.
 
-Block 2 · Experiment and realize. AI proposes several directions, not one. The group picks one, improves it and shapes it into something tangible. Two groups on the same subtheme may swap a member halfway.
+Block 2 · Experiment and realise. AI proposes several directions, not one. The group picks one, improves it and shapes it into something tangible. Two groups on the same subtheme may swap a member halfway.
 
 16:00 · Presentations, and what happens next.
 
@@ -36,7 +37,7 @@ export const CONTENT_KEYS = Object.keys(CONTENT_DEFAULTS) as ContentKey[];
 
 export async function getContent(key: ContentKey) {
   const [row] = await db
-    .select({ title: siteContent.title, body: siteContent.body, updatedAt: siteContent.updatedAt, editor: users.name })
+    .select({ title: siteContent.title, body: siteContent.body, updatedAt: siteContent.updatedAt, editor: publicName })
     .from(siteContent)
     .leftJoin(users, eq(users.id, siteContent.updatedById))
     .where(eq(siteContent.key, key))

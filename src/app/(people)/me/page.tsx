@@ -9,14 +9,14 @@ import { normalizeDisciplines } from "@/lib/taxonomy";
 import { groupsForUser, proposalsByUser, tasksForUser } from "@/lib/people";
 import { formatDate, humanize } from "@/lib/utils";
 import { invitesLeft } from "@/lib/invitations";
-import { clearLegacyProfileAction, logoutAction } from "../actions";
+import { clearLegacyProfileAction, logoutAction, setAttendingAction } from "../actions";
 
 export const metadata: Metadata = { title: "My profile" };
 
 const NEXT_STEPS = [
   { href: "/themes#suggest", label: "Share a theme or problem", body: "One or two sentences about what we should work on." },
   { href: "/people", label: "See who is here", body: "The community map: who knows what." },
-  { href: "/programme", label: "How the day works", body: "Collect, experiment, realize." },
+  { href: "/programme", label: "How the day works", body: "Collect, experiment, realise." },
   { href: "/experts", label: "Meet the experts", body: "Or add yourself as one." },
   { href: "/funding#contribute", label: "Offer support", body: "Time, a space, a network, funding." },
 ];
@@ -38,7 +38,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
             {me.organisation ? <p className="mt-1 text-ivory-dim">{me.organisation}</p> : null}
           </div>
           <div className="flex flex-wrap gap-2">
-            <LinkButton href="/people/invite" size="sm">{left === null ? "Invite people" : `Invite someone · ${left} left`}</LinkButton>
+            {left === null ? <LinkButton href="/people/invite" size="sm">Invite people</LinkButton> : null}
             <LinkButton href={`/people/${me.handle}`} variant="secondary" size="sm">View public profile</LinkButton>
             <form action={logoutAction}>
               <SubmitButton variant="ghost" size="sm" pendingLabel="Signing out…">Sign out</SubmitButton>
@@ -73,6 +73,25 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
           </div>
         </Section>
       ) : null}
+
+      <Section eyebrow="Friday 22 January" title="Are you taking part?">
+        <p className="mb-4 max-w-xl text-ivory-dim">
+          {me.attendingHackathon === "maybe"
+            ? "You said maybe. Please choose yes or no by 15 January."
+            : me.attendingHackathon === "yes"
+            ? "You are coming. Plans changed? Update it here."
+            : me.attendingHackathon === "no"
+            ? "You are not coming this time. Changed your mind? Update it here."
+            : "Let us know whether you are coming. Please answer by 15 January."}
+        </p>
+        <form action={setAttendingAction} className="flex flex-wrap gap-3">
+          {([["yes", "Yes, I'm coming"], ["no", "No, not this time"], ["maybe", "Maybe"]] as const).map(([v, l]) => (
+            <button key={v} type="submit" name="attending" value={v} className={`rounded-full border px-5 py-3 text-sm ${me.attendingHackathon === v ? "border-[var(--signal)] text-[var(--signal)]" : "border-[#0e123033]"}`}>
+              {l}
+            </button>
+          ))}
+        </form>
+      </Section>
 
       <Section eyebrow="Involvement" title="What I'm part of">
         <div className="grid gap-4 lg:grid-cols-3">
@@ -134,6 +153,8 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
               disciplines: normalizeDisciplines(me.disciplines),
               offer: me.offer,
               isPublic: me.isPublic,
+              showName: me.showName,
+              creditIdeas: me.creditIdeas,
             }}
           />
           {legacy ? (

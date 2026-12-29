@@ -2,7 +2,7 @@
 
 **What if peace went public?** The platform where people, knowledge, technology, creativity and resources
 come together to build positive peace. It starts with a hackathon and continues as a collaborative process:
-**Collect → Experiment → Realize**.
+**Collect → Experiment → Realise**.
 
 - Live: https://world-peace-goes-public-platform.vercel.app (Vercel project `world-peace-goes-public-platform`)
 - Code: https://github.com/worldpeacegoespublic/hackathon. **Every push to `main` deploys to production.**
@@ -79,6 +79,9 @@ Optional environment variables:
 | `APP_URL` | Base URL used in emailed links |
 
 ## Database migrations
+
+Changes `0002`, `0004` and `0005` are applied automatically during a Vercel **production** build
+(`scripts/migrate-production.mjs`). Preview and local builds do not touch the database.
 
 The schema lives in `src/db/schema/*`. Changes for production are written as reviewed, additive SQL in
 [`migrations/`](migrations) and applied once, after a backup or a Neon branch:

@@ -1,40 +1,46 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/button";
+import { Sketch } from "@/components/sketch/sketch";
 
 export const metadata: Metadata = {
   title: "Vision",
-  description: "What if peace went public? Because exponential technology is changing everything, and peace deserves the same speed, talent and ambition.",
+  description: "What if peace went public? Exponential technology is changing everything. Peace deserves the same speed, talent and ambition.",
 };
 
 const POINTS = [
   {
-    t: "Anyone can build now",
-    b: "Exponential technology, AI above all, lets almost anyone make software. A peace negotiator, a financial expert, an artist and a developer at one table can make digital products none of them could make alone.",
+    t: "We build peace",
+    b: "AI has radically lowered the threshold for building digital products. Peace negotiators, artists, financial experts and others can now turn their ideas into working applications, prototypes and platforms without needing a team of developers. Technology puts the power to build peace within reach.",
   },
   {
-    t: "From negative to positive peace",
-    b: "Negative peace is the absence of violence. Positive peace is what we build so that peace can last: trust, fair institutions, opportunity, shared stories. Building together is already building positive peace.",
+    t: "From narrow to expanded peace",
+    b: "Narrow peace is the absence of violence. Expanded peace is what we build so that peace can last: trust, fair institutions, opportunity, shared stories. Building together is already building expanded peace.",
   },
   {
-    t: "A movement that builds",
-    b: "Many movements start with protest. This one starts with building. We imagine a yearly hackathon for peace, held in several cities at once, open to everyone with knowledge, skills or imagination to bring.",
+    t: "Collective Intelligence for Peace",
+    b: "A movement that brings multidisciplinary people together to turn ideas for peace into tangible initiatives, tools and possibilities.",
   },
 ];
 
 export default function VisionPage() {
   return (
     <>
-      <header className="relative isolate overflow-hidden border-b border-line">
-        <div className="absolute inset-0 -z-10 aurora" aria-hidden />
-        <div className="wrap pb-16 pt-32 sm:pb-24 sm:pt-44">
+      <header className="relative isolate overflow-hidden border-b-2 border-ivory bg-[#fffcf3]">
+        <div className="hidden sm:block" aria-hidden="true">
+          <Sketch name="t_dove" width={380} className="abs sk-fly right-[6%] top-[36%] max-[1400px]:right-[1%] max-[1400px]:top-[56%]" />
+        </div>
+        <div className="wrap pb-8 pt-32 sm:pb-24 sm:pt-44 max-[1400px]:sm:pb-48">
           <p className="eyebrow mb-6">Vision</p>
           <h1 className="display rise max-w-5xl text-[clamp(3rem,9vw,7.5rem)]">
             What if peace <span className="text-signal">went public?</span>
           </h1>
           <p className="rise rise-2 mt-8 max-w-3xl text-[clamp(1.25rem,2.4vw,1.75rem)] leading-snug text-ivory-dim">
-            Because exponential technology is changing everything, and peace deserves the same speed, talent and ambition.
+            Exponential technology is changing everything. Peace deserves the same speed, talent and ambition.
           </p>
+        </div>
+        <div className="wrap flex justify-end pb-8 sm:hidden" aria-hidden="true">
+          <Sketch name="t_dove" width={300} />
         </div>
       </header>
 
@@ -47,22 +53,14 @@ export default function VisionPage() {
         ))}
       </section>
 
-      <p className="wrap pb-16 text-ivory-dim sm:pb-24">
-        The hackathon is the start of a collaborative process: collect, experiment, realize.{" "}
-        <Link href="/programme" className="text-signal underline">How the day works</Link>
-      </p>
-
       <section className="border-y border-line bg-ink-1">
         <div className="wrap grid gap-6 py-14 md:grid-cols-[1fr_1.2fr] md:items-center">
           <p className="display text-[clamp(1.8rem,3.6vw,2.8rem)]">Peace is the world&rsquo;s most valuable investment.</p>
           <div className="grid gap-3 text-ivory-dim">
             <p>
               World Peace Goes Public builds on the PEACE IPO concept: treat peace as an asset, the most valuable one we have, and invite everyone to
-              invest in it. Not with a slogan, but with work. The original idea is by <span className="text-ivory">Elena Simons (2008)</span>.
+              build it and invest in it.
             </p>
-            <a href="https://world-peace-goes-public.vercel.app/" target="_blank" rel="noreferrer" className="text-sm text-signal underline">
-              The PEACE IPO concept ↗
-            </a>
           </div>
         </div>
       </section>
