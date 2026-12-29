@@ -80,7 +80,7 @@ Optional environment variables:
 
 ## Database migrations
 
-Changes `0002`, `0004` and `0005` are applied automatically during a Vercel **production** build
+Changes `0002`, `0004`, `0005` and `0006` are applied automatically during a Vercel **production** build
 (`scripts/migrate-production.mjs`). Preview and local builds do not touch the database.
 
 The schema lives in `src/db/schema/*`. Changes for production are written as reviewed, additive SQL in
