@@ -19,21 +19,12 @@ export default async function VenuePage() {
         title="De Waag"
         lede="Friday 22 January 2027, 13:00 to 17:00, at Waag Futurelab (Waag Society) on the Nieuwmarkt in Amsterdam."
       />
-      <Section title="Contact">
-        <dl className="grid gap-6 sm:grid-cols-3">
-          <div>
-            <dt className="eyebrow">Visiting address</dt>
-            <dd className="mt-1">Nieuwmarkt 4<br />1012 CR Amsterdam</dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Phone</dt>
-            <dd className="mt-1">+31 (0)20 557 98 98<br /><span className="text-sm text-ivory-dim">Monday to Thursday, 9:00 to 16:00</span></dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Website</dt>
-            <dd className="mt-1"><a href="https://waag.org/en/contact/" target="_blank" rel="noreferrer" className="text-signal underline">waag.org ↗</a></dd>
-          </div>
-        </dl>
+      <Section title="Getting there">
+        <p className="eyebrow">Address</p>
+        <p className="mt-1">De Waag<br />Nieuwmarkt 4<br />1012 CR Amsterdam</p>
+        <p className="mt-4">
+          <a href="https://www.google.com/maps/search/?api=1&query=De+Waag%2C+Nieuwmarkt+4%2C+1012+CR+Amsterdam" target="_blank" rel="noreferrer" className="text-signal underline">Open in Google Maps ↗</a>
+        </p>
       </Section>
       <Section>
         <Card>
