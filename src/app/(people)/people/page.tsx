@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EmptyState, LinkButton, PageHeader, Section } from "@/components/ui";
+import { EmptyState, LinkButton, MembersNote, PageHeader, Section } from "@/components/ui";
 import { PersonCard } from "@/components/people/person-card";
 import { Constellation } from "@/components/people/constellation";
-import { filterPeople, getCommunity, peopleStats } from "@/lib/people";
+import { filterPeople, getCommunity, mapStars, peopleStats } from "@/lib/people";
 import { getCurrentUser, isSteward } from "@/lib/session";
 import { DISCIPLINE_COLOR, DISCIPLINES, PARTICIPATION_ROLES, ROLE_INFO, UNSPECIFIED } from "@/lib/taxonomy";
 
@@ -66,10 +66,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
         ) : null}
 
         {community.length ? (
-          <Constellation
-            meId={me?.id}
-            people={community.map((p) => ({ id: p.id, name: p.name, handle: p.handle, organisation: p.organisation, roles: p.participationRoles, disciplines: p.disciplines }))}
-          />
+          <Constellation meId={me?.id} people={mapStars(community, Boolean(me))} named={Boolean(me)} />
         ) : (
           <EmptyState title="The map fills as people join" body="Every invited person becomes a star here, placed near their field." />
         )}
@@ -78,35 +75,41 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
         ) : null}
       </Section>
 
-      <Section eyebrow="List" title={filtered ? `${people.length} matching` : "Everyone"} id="list">
-        <form action="/people#list" className="mb-6 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-center">
-          <label className="sr-only" htmlFor="q">Search</label>
-          <input id="q" name="q" defaultValue={q} placeholder="Search name, organisation, contribution…" className={`w-full ${fieldCls}`} />
-          <label className="sr-only" htmlFor="role">Role</label>
-          <select id="role" name="role" defaultValue={role ?? ""} className={fieldCls}>
-            <option value="">Any role</option>
-            {PARTICIPATION_ROLES.map((r) => <option key={r} value={r}>{ROLE_INFO[r].label}</option>)}
-          </select>
-          <label className="sr-only" htmlFor="discipline">Field</label>
-          <select id="discipline" name="discipline" defaultValue={discipline ?? ""} className={fieldCls}>
-            <option value="">Any field</option>
-            {DISCIPLINES.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
-          <button className="rounded-full bg-signal px-4 py-2.5 text-sm font-medium text-ink">Filter</button>
-        </form>
-        {filtered ? <p className="mb-4 text-sm"><Link href="/people#list" className="text-signal underline">Clear filters</Link></p> : null}
-        {people.length ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {people.map((p) => <PersonCard key={p.id} p={p} />)}
-          </div>
-        ) : (
-          <EmptyState
-            title={filtered ? "Nobody matches yet" : "Nobody here yet"}
-            body={filtered ? "Try fewer filters, or ask an organiser to invite someone with this background." : "The list fills as invited people join."}
-            action={filtered ? <LinkButton href="/people#list" variant="secondary">Clear filters</LinkButton> : undefined}
-          />
-        )}
-      </Section>
+      {me ? (
+        <Section eyebrow="List" title={filtered ? `${people.length} matching` : "Everyone"} id="list">
+          <form action="/people#list" className="mb-6 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-center">
+            <label className="sr-only" htmlFor="q">Search</label>
+            <input id="q" name="q" defaultValue={q} placeholder="Search name, organisation, contribution…" className={`w-full ${fieldCls}`} />
+            <label className="sr-only" htmlFor="role">Role</label>
+            <select id="role" name="role" defaultValue={role ?? ""} className={fieldCls}>
+              <option value="">Any role</option>
+              {PARTICIPATION_ROLES.map((r) => <option key={r} value={r}>{ROLE_INFO[r].label}</option>)}
+            </select>
+            <label className="sr-only" htmlFor="discipline">Field</label>
+            <select id="discipline" name="discipline" defaultValue={discipline ?? ""} className={fieldCls}>
+              <option value="">Any field</option>
+              {DISCIPLINES.map((d) => <option key={d} value={d}>{d}</option>)}
+            </select>
+            <button className="rounded-full bg-signal px-4 py-2.5 text-sm font-medium text-ink">Filter</button>
+          </form>
+          {filtered ? <p className="mb-4 text-sm"><Link href="/people#list" className="text-signal underline">Clear filters</Link></p> : null}
+          {people.length ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {people.map((p) => <PersonCard key={p.id} p={p} />)}
+            </div>
+          ) : (
+            <EmptyState
+              title={filtered ? "Nobody matches yet" : "Nobody here yet"}
+              body={filtered ? "Try fewer filters, or ask an organiser to invite someone with this background." : "The list fills as invited people join."}
+              action={filtered ? <LinkButton href="/people#list" variant="secondary">Clear filters</LinkButton> : undefined}
+            />
+          )}
+        </Section>
+      ) : (
+        <Section id="list">
+          <MembersNote next="/people">Names and profiles are visible to members only.</MembersNote>
+        </Section>
+      )}
     </>
   );
 }

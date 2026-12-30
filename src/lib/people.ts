@@ -51,6 +51,18 @@ export async function getCommunity(): Promise<PublicPerson[]> {
   }));
 }
 
+/** Dots for the community map. Visitors who are not signed in get no names, links or ids. */
+export function mapStars(people: PublicPerson[], member: boolean) {
+  return people.map((p, i) => ({
+    id: member ? p.id : `visitor-${i}`,
+    name: member ? p.name : "",
+    handle: member ? p.handle : "",
+    organisation: member ? p.organisation : null,
+    roles: p.participationRoles,
+    disciplines: p.disciplines,
+  }));
+}
+
 export function filterPeople(people: PublicPerson[], f: { q?: string; role?: string; discipline?: string }) {
   const q = f.q?.toLowerCase();
   return people.filter(

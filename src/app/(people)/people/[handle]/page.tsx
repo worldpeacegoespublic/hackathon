@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Avatar, Badge, Card, EmptyState, LinkButton, Section } from "@/components/ui";
+import { Avatar, Badge, Card, EmptyState, LinkButton, MembersOnly, Section } from "@/components/ui";
 import { activityForUser, getPersonByHandle, groupsForUser, themesByUser } from "@/lib/people";
 import { DISCIPLINE_COLOR, ROLE_INFO, normalizeDisciplines } from "@/lib/taxonomy";
 import { getCurrentUser } from "@/lib/session";
@@ -12,6 +12,7 @@ import { ANONYMOUS } from "@/lib/privacy";
 type Props = { params: Promise<{ handle: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!(await getCurrentUser())) return { title: "Profile" };
   const p = await getPersonByHandle((await params).handle);
   return { title: p?.isPublic ? (p.showName ? p.name : ANONYMOUS) : "Profile" };
 }
@@ -27,8 +28,10 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 
 export default async function PersonPage({ params }: Props) {
   const { handle } = await params;
-  const [p, me] = await Promise.all([getPersonByHandle(handle), getCurrentUser()]);
-  const isMe = me?.id === p?.id;
+  const me = await getCurrentUser();
+  if (!me) return <MembersOnly eyebrow="People" title="Profile" next={`/people/${handle}`} />;
+  const p = await getPersonByHandle(handle);
+  const isMe = me.id === p?.id;
   if (!p || (!p.isPublic && !isMe)) notFound();
   const [myGroups, recent, submitted] = await Promise.all([groupsForUser(p.id), activityForUser(p.id), themesByUser(p.id)]);
   const disciplines = normalizeDisciplines(p.disciplines);

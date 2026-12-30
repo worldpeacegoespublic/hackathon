@@ -73,7 +73,7 @@ const SKY = Array.from({ length: 140 }, (_, i) => {
 /** One dot per person, whatever number of fields: the lines carry the fields, the dot is the person. */
 const PERSON_GOLD = "#d49a00";
 
-export function Constellation({ people, meId }: { people: StarPerson[]; meId?: string | null }) {
+export function Constellation({ people, meId, named }: { people: StarPerson[]; meId?: string | null; named: boolean }) {
   const [colorBy, setColorBy] = useState<ColorBy>("discipline");
   const [focus, setFocus] = useState<string | null>(null); // a discipline or role being highlighted
   const [hover, setHover] = useState<string | null>(null);
@@ -155,6 +155,16 @@ export function Constellation({ people, meId }: { people: StarPerson[]; meId?: s
             const on = matches(p);
             const r = 5 + Math.min(p.roles.length, 4);
             const isMe = p.id === meId;
+            const dots = (
+              <>
+                <circle cx={x} cy={y} r={r + 10} fill="transparent" />
+                <circle cx={x} cy={y} r={r * 2.2} fill={color(p)} opacity={on ? 0.18 : 0.04} />
+                <circle cx={x} cy={y} r={r} fill={color(p)} stroke="var(--sky-bg)" strokeWidth={2} opacity={on ? 1 : 0.2} />
+                {isMe ? <circle cx={x} cy={y} r={r + 5} fill="none" stroke="var(--sky-fg)" strokeWidth={1.5} strokeDasharray="3 3" /> : null}
+                {hover === p.id ? <circle cx={x} cy={y} r={r + 4} fill="none" stroke="var(--sky-fg)" strokeWidth={2} /> : null}
+              </>
+            );
+            if (!named) return <g key={p.id}>{dots}</g>;
             return (
               <Link
                 key={p.id}
@@ -166,11 +176,7 @@ export function Constellation({ people, meId }: { people: StarPerson[]; meId?: s
                 onBlur={() => setHover(null)}
                 className="outline-none"
               >
-                <circle cx={x} cy={y} r={r + 10} fill="transparent" />
-                <circle cx={x} cy={y} r={r * 2.2} fill={color(p)} opacity={on ? 0.18 : 0.04} />
-                <circle cx={x} cy={y} r={r} fill={color(p)} stroke="var(--sky-bg)" strokeWidth={2} opacity={on ? 1 : 0.2} />
-                {isMe ? <circle cx={x} cy={y} r={r + 5} fill="none" stroke="var(--sky-fg)" strokeWidth={1.5} strokeDasharray="3 3" /> : null}
-                {hover === p.id ? <circle cx={x} cy={y} r={r + 4} fill="none" stroke="var(--sky-fg)" strokeWidth={2} /> : null}
+                {dots}
               </Link>
             );
           })}

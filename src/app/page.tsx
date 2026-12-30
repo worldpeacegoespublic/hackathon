@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCommunity } from "@/lib/people";
+import { getCommunity, mapStars } from "@/lib/people";
 import { getCurrentUser } from "@/lib/session";
 import { Constellation } from "@/components/people/constellation";
 import { Hero } from "@/components/home/hero";
@@ -32,10 +32,7 @@ export default async function Home() {
           <p className="big jh jline">The people</p>
           <p className="jline2"><Link href="/join" className="jall">Join us</Link></p>
           {community.length ? (
-            <Constellation
-              meId={user?.id}
-              people={community.map((p) => ({ id: p.id, name: p.name, handle: p.handle, organisation: p.organisation, roles: p.participationRoles, disciplines: p.disciplines }))}
-            />
+            <Constellation meId={user?.id} people={mapStars(community, Boolean(user))} named={Boolean(user)} />
           ) : null}
         </div>
       </section>
