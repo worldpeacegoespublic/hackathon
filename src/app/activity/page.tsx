@@ -5,11 +5,14 @@ import { ActivityList } from "@/components/home/activity-list";
 import { LedgerChain } from "@/components/home/ledger-chain";
 import { getRecentActivity } from "@/lib/art-pulse";
 import { pickArtwork } from "@/content/artworks";
+import { MembersOnly } from "@/components/ui";
+import { getCurrentUser } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Live activity" };
 export const dynamic = "force-dynamic";
 
 export default async function ActivityPage() {
+  if (!(await getCurrentUser())) return <MembersOnly eyebrow="Activity" title="Live activity" next="/activity" />;
   const rows = await getRecentActivity(100);
   const art = pickArtwork("activity", "network");
   return (
