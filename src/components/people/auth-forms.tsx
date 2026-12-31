@@ -6,7 +6,7 @@ import { useActionState, useState } from "react";
 import { ChipGroup, Field, FormMessage, Input, SubmitButton, Textarea } from "@/components/ui/form";
 import { DISCIPLINES, DISCIPLINE_COLOR, PARTICIPATION_ROLES, ROLE_INFO } from "@/lib/taxonomy";
 import { buttonClass } from "@/components/ui/button";
-import { PrivacyChoices, PrivacyNotice, PrivacyShort } from "./privacy-bits";
+import { AppearChoice, PrivacyChoices, PrivacyNotice, PrivacyShort } from "./privacy-bits";
 import { initialActionState } from "@/lib/action";
 import { createInvitationAction, forgotPasswordAction, loginAction, registerAction, requestJoinAction, resendVerificationAction, resetPasswordAction, updateProfileAction } from "@/app/(people)/actions";
 import { ProfileFields, type ProfileDefaults } from "./profile-fields";
@@ -59,6 +59,7 @@ export function JoinForm({ next, invite }: { next?: string; invite?: InviteDefau
           </Field>
         </div>
         {r?.about ? <input type="hidden" name="bio" value={r.about} /> : null}
+        <AppearChoice showName={r?.showName} />
       </fieldset>
       <fieldset className="grid gap-5">
         <legend className="display mb-8 text-[clamp(1.2rem,1.9vw,1.9rem)]">2. What expertise do you bring?</legend>
@@ -70,7 +71,7 @@ export function JoinForm({ next, invite }: { next?: string; invite?: InviteDefau
           <Textarea id="motivation" name="motivation" rows={4} maxLength={1500} defaultValue={r?.extra ?? ""} />
         </Field>
       </fieldset>
-      <PrivacyChoices d={{ showName: r?.showName, creditIdeas: r?.creditIdeas }} errors={e} />
+      <PrivacyChoices withAppear={false} d={{ creditIdeas: r?.creditIdeas }} errors={e} />
       <FormMessage state={state} />
       <div className="flex flex-wrap items-center gap-4">
         <SubmitButton size="lg" pendingLabel="Creating your account…">Join</SubmitButton>
