@@ -58,16 +58,14 @@ export function JoinForm({ next, invite }: { next?: string; invite?: InviteDefau
             <Input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" />
           </Field>
         </div>
-        <Field label="A few lines about you" htmlFor="bio" hint="Your name is only shown if you choose so below. We use your email to reach you.">
-          <Textarea id="bio" name="bio" rows={3} maxLength={1200} defaultValue={r?.about ?? ""} placeholder="Your work, your background, what drives you" />
-        </Field>
+        {r?.about ? <input type="hidden" name="bio" value={r.about} /> : null}
       </fieldset>
       <fieldset className="grid gap-5">
         <legend className="display mb-8 text-[clamp(1.2rem,1.9vw,1.9rem)]">2. What expertise do you bring?</legend>
         <ProfileFields mapToggle={false} errors={e} d={{ participationRoles: invite?.roles ?? [], disciplines: r?.disciplines }} />
       </fieldset>
       <fieldset className="grid gap-5">
-        <legend className="display mb-4 text-[clamp(1.2rem,1.9vw,1.9rem)]">3. Anything else you want to share?</legend>
+        <legend className="display mb-4 text-[clamp(1.2rem,1.9vw,1.9rem)]">3. Anything else you want to share? (optional)</legend>
         <Field label="An idea, a theme, a worry, a question" htmlFor="motivation" hint="We may edit and combine ideas. Your name is not attached to them.">
           <Textarea id="motivation" name="motivation" rows={4} maxLength={1500} defaultValue={r?.extra ?? ""} />
         </Field>
