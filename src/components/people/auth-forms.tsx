@@ -36,7 +36,7 @@ export function JoinForm({ next, invite }: { next?: string; invite?: InviteDefau
       <div className="grid gap-16">
       <fieldset className="grid gap-5">
         <legend className="display mb-4 text-[clamp(1.2rem,1.9vw,1.9rem)]">1. Who are you?</legend>
-        <p className="text-sm text-ivory-mute">Your name is only shown if you choose so below. We use your email to reach you.</p>
+        <p className="text-sm text-ivory-mute">Your name is only shown if you choose so below.</p>
         <Field label="Name" htmlFor="name" error={e.name}>
           <Input id="name" name="name" required autoComplete="name" defaultValue={invite?.name ?? ""} />
         </Field>
@@ -109,7 +109,7 @@ export function RequestForm() {
           <Field label="Name" htmlFor="rq-name" error={e.name}>
             <Input id="rq-name" name="name" required autoComplete="name" />
           </Field>
-          <Field label="Email" htmlFor="rq-email" error={e.email} hint="We use your email to reach you.">
+          <Field label="Email" htmlFor="rq-email" error={e.email}>
             <Input id="rq-email" name="email" type="email" required autoComplete="email" />
           </Field>
         </div>
