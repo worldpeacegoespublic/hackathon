@@ -41,29 +41,35 @@ export function PrivacyNotice() {
 
 type Defaults = { showName?: boolean; creditIdeas?: boolean };
 
-/** How to appear, credit, and the consent that makes the privacy notice binding. */
-export function PrivacyChoices({ d = {}, errors = {}, withConsent = true }: { d?: Defaults; errors?: Record<string, string>; withConsent?: boolean }) {
-  const showName = d.showName ?? true;
+/** Whether the name is shown on the platform. */
+export function AppearChoice({ showName = true }: { showName?: boolean }) {
   const opt = "flex cursor-pointer items-start gap-3 border-2 border-ivory px-4 py-3 has-[:checked]:bg-ivory has-[:checked]:text-ink";
   return (
+    <fieldset className="grid gap-3">
+      <legend className="mono-label mb-2">How do you want to appear?</legend>
+      <label className={opt}>
+        <input type="radio" name="display" value="name" defaultChecked={showName} className="mt-1.5 accent-[var(--signal)]" />
+        <span>
+          <b className="block font-medium">With my name and expertise</b>
+          <span className="block text-sm opacity-75">Others on the platform see who you are and which fields you bring.</span>
+        </span>
+      </label>
+      <label className={opt}>
+        <input type="radio" name="display" value="expertise" defaultChecked={!showName} className="mt-1.5 accent-[var(--signal)]" />
+        <span>
+          <b className="block font-medium">With my expertise only</b>
+          <span className="block text-sm opacity-75">Your fields and ideas are visible. Your name stays private.</span>
+        </span>
+      </label>
+    </fieldset>
+  );
+}
+
+/** How to appear, credit, and the consent that makes the privacy notice binding. */
+export function PrivacyChoices({ d = {}, errors = {}, withConsent = true, withAppear = true }: { d?: Defaults; errors?: Record<string, string>; withConsent?: boolean; withAppear?: boolean }) {
+  return (
     <div className="grid gap-6">
-      <fieldset className="grid gap-3">
-        <legend className="mono-label mb-2">How do you want to appear?</legend>
-        <label className={opt}>
-          <input type="radio" name="display" value="name" defaultChecked={showName} className="mt-1.5 accent-[var(--signal)]" />
-          <span>
-            <b className="block font-medium">With my name and expertise</b>
-            <span className="block text-sm opacity-75">Others on the platform see who you are and which fields you bring.</span>
-          </span>
-        </label>
-        <label className={opt}>
-          <input type="radio" name="display" value="expertise" defaultChecked={!showName} className="mt-1.5 accent-[var(--signal)]" />
-          <span>
-            <b className="block font-medium">With my expertise only</b>
-            <span className="block text-sm opacity-75">Your fields and ideas are visible. Your name stays private.</span>
-          </span>
-        </label>
-      </fieldset>
+      {withAppear ? <AppearChoice showName={d.showName} /> : null}
       <label className="flex items-start gap-3">
         <input type="checkbox" name="creditIdeas" defaultChecked={d.creditIdeas ?? false} className="mt-1.5 size-4 accent-[var(--signal)]" />
         <span>Credit me by name if my ideas are used.</span>
