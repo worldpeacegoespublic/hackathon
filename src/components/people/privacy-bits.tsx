@@ -63,9 +63,6 @@ export function PrivacyChoices({ d = {}, errors = {}, withConsent = true }: { d?
             <span className="block text-sm opacity-75">Your fields and ideas are visible. Your name stays private.</span>
           </span>
         </label>
-        <p className="max-w-[34em] text-sm opacity-75">
-          Some peace brokers cannot be publicly part of certain movements, yet hold important themes and ideas. Their expertise still counts. We know your name, the platform does not show it.
-        </p>
       </fieldset>
       <label className="flex items-start gap-3">
         <input type="checkbox" name="creditIdeas" defaultChecked={d.creditIdeas ?? false} className="mt-1.5 size-4 accent-[var(--signal)]" />
