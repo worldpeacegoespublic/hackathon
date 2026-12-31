@@ -1,49 +1,22 @@
 import Link from "next/link";
 import { Field } from "@/components/ui/form";
-import { PRIVACY_SECTIONS, PRIVACY_SHORT, privacyFacts } from "@/content/privacy";
+import { PRIVACY_SHORT, privacyFacts } from "@/content/privacy";
 
 /** What we do with your information, shown before anything is typed. */
 const SHORT_TEXT = "Your expertise is shared, your name only if you choose, your ideas serve the hackathon, nothing is sold, and everything we make is open source.";
 
-/** The long version, every section. On phones it sits at the bottom of the join form. */
-export function PrivacyFull({ id, backToForm = false }: { id?: string; backToForm?: boolean }) {
-  const sections = [
-    ...PRIVACY_SECTIONS,
-    { title: "How long we keep it", body: privacyFacts.retention },
-    { title: "Who is responsible", body: `${privacyFacts.organisation}. Contact: ${privacyFacts.contact}.` },
-  ];
+/** The short version on the join form. The full text lives on /privacy, in a new tab so the form keeps what was typed. */
+export function PrivacyShort() {
   return (
-    <div id={id} className="scroll-mt-24 border-2 border-ivory px-6 py-5">
-      <h2 className="display mb-5 text-[clamp(1rem,1.45vw,1.45rem)] lg:whitespace-nowrap">What we do with your information</h2>
-      <div className="grid gap-4">
-        {sections.map((x) => (
-          <section key={x.title}>
-            <h3 className="mono-label mb-1">{x.title}</h3>
-            <p className="leading-snug">{x.body}</p>
-          </section>
-        ))}
-      </div>
-      {backToForm ? (
-        <p className="mono-label mt-5">
-          <a href="#join-form" className="underline hover:text-signal">Back to the form</a>
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-/** The dark blue short version. With a "Read more" link on phones that jumps to the full text. */
-export function PrivacyShort({ readMoreHref }: { readMoreHref?: string }) {
-  return (
-    <div className={`border-2 px-6 py-5 ${readMoreHref ? "border-ivory" : "border-[#0e1230] bg-[#0e1230] text-[#fff8e7]"}`}>
-      {readMoreHref ? <p className="mono-label mb-2">Privacy</p> : null}
-      <h2 className="display mb-3 text-[clamp(1rem,1.45vw,1.45rem)]">The short version</h2>
+    <div className="border-2 border-ivory px-6 py-5">
+      <h2 className="display mb-2 text-[clamp(1rem,1.45vw,1.45rem)]">What we do with your information</h2>
+      <p className="mono-label mb-3">The short version</p>
       <p className="leading-snug">{SHORT_TEXT}</p>
-      {readMoreHref ? (
-        <p className="mono-label mt-4">
-          <a href={readMoreHref} className="underline">Read more</a>
-        </p>
-      ) : null}
+      <p className="mono-label mt-4">
+        <Link href="/privacy" target="_blank" className="underline hover:text-signal">
+          Read more
+        </Link>
+      </p>
     </div>
   );
 }

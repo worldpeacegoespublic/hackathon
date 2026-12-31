@@ -6,7 +6,7 @@ import { useActionState, useState } from "react";
 import { ChipGroup, Field, FormMessage, Input, SubmitButton, Textarea } from "@/components/ui/form";
 import { DISCIPLINES, DISCIPLINE_COLOR, PARTICIPATION_ROLES, ROLE_INFO } from "@/lib/taxonomy";
 import { buttonClass } from "@/components/ui/button";
-import { PrivacyChoices, PrivacyFull, PrivacyNotice, PrivacyShort } from "./privacy-bits";
+import { PrivacyChoices, PrivacyNotice, PrivacyShort } from "./privacy-bits";
 import { initialActionState } from "@/lib/action";
 import { createInvitationAction, forgotPasswordAction, loginAction, registerAction, requestJoinAction, resendVerificationAction, resetPasswordAction, updateProfileAction } from "@/app/(people)/actions";
 import { ProfileFields, type ProfileDefaults } from "./profile-fields";
@@ -32,9 +32,8 @@ export function JoinForm({ next, invite }: { next?: string; invite?: InviteDefau
       <input type="hidden" name="invite" value={invite?.token ?? ""} />
       <input type="hidden" name="isPublic" value="on" />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,44rem)_minmax(0,36rem)] lg:items-start lg:justify-between lg:gap-12">
-      <div className="order-first lg:hidden"><PrivacyShort readMoreHref="#privacy-full" /></div>
-      <div className="hidden gap-4 lg:order-last lg:grid"><PrivacyFull /><PrivacyShort /></div>
-      <div className="grid gap-10">
+      <div className="lg:order-last"><PrivacyShort /></div>
+      <div className="grid gap-16">
       <fieldset className="grid gap-5">
         <legend className="display mb-4 text-[clamp(1.2rem,1.9vw,1.9rem)]">1. Who are you?</legend>
         <p className="text-sm text-ivory-mute">Your name is only shown if you choose so below. We use your email to reach you.</p>
@@ -51,7 +50,7 @@ export function JoinForm({ next, invite }: { next?: string; invite?: InviteDefau
             ))}
           </div>
         </Field>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid items-start gap-5 sm:grid-cols-2">
           <Field label="Email" htmlFor="email" error={e.email} hint={invite?.email ? "The address this invitation was sent to." : undefined}>
             <Input id="email" name="email" type="email" required autoComplete="email" defaultValue={invite?.email ?? ""} readOnly={!!invite?.email} />
           </Field>
@@ -81,7 +80,6 @@ export function JoinForm({ next, invite }: { next?: string; invite?: InviteDefau
       </div>
       </div>
       </div>
-      <div className="lg:hidden"><PrivacyFull id="privacy-full" backToForm /></div>
     </form>
   );
 }
@@ -106,7 +104,7 @@ export function RequestForm() {
       </div>
       <fieldset className="grid gap-5">
         <legend className="display mb-4 text-[clamp(1.2rem,1.9vw,1.9rem)]">1. Who are you?</legend>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid items-start gap-5 sm:grid-cols-2">
           <Field label="Name" htmlFor="rq-name" error={e.name}>
             <Input id="rq-name" name="name" required autoComplete="name" />
           </Field>
@@ -208,7 +206,7 @@ export function InviteForm({ steward = false, left = null, quota = 0 }: { stewar
           <details className="grid gap-5">
             <summary className="cursor-pointer text-sm text-ivory-dim underline">More options (name, email, note{steward ? ", roles, uses" : ""}, validity)</summary>
             <div className="mt-5 grid gap-5">
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid items-start gap-5 sm:grid-cols-2">
                 <Field label="Name (optional)" htmlFor="inv-name">
                   <Input id="inv-name" name="name" maxLength={120} />
                 </Field>
@@ -224,7 +222,7 @@ export function InviteForm({ steward = false, left = null, quota = 0 }: { stewar
               <Field label="Personal note (optional)" htmlFor="inv-note">
                 <Textarea id="inv-note" name="note" rows={2} maxLength={500} placeholder="Why you'd love them to be part of this" />
               </Field>
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid items-start gap-5 sm:grid-cols-2">
                 {steward ? (
                   <Field label="How many people can use this link?" htmlFor="inv-uses" error={e.maxUses} hint="1 for a personal link; more for a small circle.">
                     <Input id="inv-uses" name="maxUses" type="number" min={1} max={100} defaultValue={1} />
